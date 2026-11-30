@@ -1,0 +1,21 @@
+services:
+  api:
+    image: kubernetes-fundamentals:5.0
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      APP_ENV: development
+      LOG_LEVEL: INFO
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "from urllib.request import urlopen; urlopen('http://127.0.0.1:5000/health')"
+      interval: 10s
+      timeout: 3s
+      retries: 3
+      start_period: 5s
